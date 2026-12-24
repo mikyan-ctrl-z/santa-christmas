@@ -110,7 +110,7 @@ var MELODY=[ // [周波数, 拍] ジングルベル冒頭
   [698,1],[698,1],[698,1.5],[698,0.5],[698,1],[659,1],[659,0.5],[659,0.5],
   [659,1],[587,1],[587,1],[659,1],[587,2],[784,2]
 ];
-var taps=0;
+var taps=parseInt(localStorage.getItem('mikyan-taps')||'0',10)||0;
 function bell(){
   try{
     AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -147,7 +147,7 @@ function jingle(){
 var ICONS=['🎁','⭐','✨','🎄','🔔','❄️','🦌','🍬'];
 addEventListener('pointerdown',function(e){
   bell(); jingle();
-  taps++;
+  taps++; try{localStorage.setItem('mikyan-taps',String(taps));}catch(e){}
   var c=document.getElementById('count');
   function swap(srcFile,alt){
     var img=document.querySelector('.santa');
@@ -178,6 +178,14 @@ addEventListener('pointerdown',function(e){
   document.body.appendChild(h);
   setTimeout(function(){ h.remove(); },1700);
 });
+
+(function(){
+  var img=document.querySelector('.santa'), c=document.getElementById('count');
+  if(taps>=150){ img.src='afro.webp'; img.alt='アフロヘアのみきゃん'; c.textContent=taps+'回タップ済み🪩'; }
+  else if(taps>=100){ img.src='present.webp'; c.textContent='あと '+(150-taps)+' 回タップで…？'; }
+  else if(taps>=50){ img.src='reindeer.webp'; c.textContent='あと '+(100-taps)+' 回タップで…？'; }
+  else if(taps>0){ c.textContent='あと '+(50-taps)+' 回タップで…？'; }
+})();
 </script>
 </body>
 </html>
