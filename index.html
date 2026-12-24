@@ -54,7 +54,7 @@
     <h1>Merry Christmas!</h1>
     <p>メリークリスマス！素敵な夜を🎄</p>
   </div>
-  <div class="hint">画面をタップすると、みきゃんスタンプが飛び出すよ 🍊</div>
+  <div class="hint">画面をタップすると、みきゃんスタンプが飛び出すよ 🍊<br><span id="count"></span></div>
 
 <script>
 // --- ガーランド電飾 ---
@@ -110,6 +110,20 @@ var MELODY=[ // [周波数, 拍] ジングルベル冒頭
   [698,1],[698,1],[698,1.5],[698,0.5],[698,1],[659,1],[659,0.5],[659,0.5],
   [659,1],[587,1],[587,1],[659,1],[587,2],[784,2]
 ];
+var taps=0;
+function bell(){
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    var t=AC.currentTime;
+    [2093,2637,3136].forEach(function(f,i){
+      var o=AC.createOscillator(), g=AC.createGain();
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.14/(i+1),t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.9);
+      o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+0.95);
+    });
+  }catch(e){}
+}
 function jingle(){
   if(playing) return; playing=true;
   if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
@@ -132,7 +146,16 @@ function jingle(){
 // --- タップでプレゼント＆キラキラ ---
 var ICONS=['🎁','⭐','✨','🎄','🔔','❄️','🦌','🍬'];
 addEventListener('pointerdown',function(e){
-  jingle();
+  bell(); jingle();
+  taps++;
+  var c=document.getElementById('count');
+  if(taps<100){ c.textContent='あと '+(100-taps)+' 回タップで…？'; }
+  else if(taps===100){
+    c.textContent='100回達成！🎁';
+    var img=document.querySelector('.santa');
+    img.style.transition='opacity .5s'; img.style.opacity='0';
+    setTimeout(function(){ img.src='present.webp'; img.alt='大きなプレゼントに乗るみきゃん'; img.style.opacity='1'; },500);
+  }
   for(var i=0;i<7;i++){
     var s=document.createElement('img'); s.className='burst stamp';
     s.src='stamp'+(1+Math.floor(Math.random()*9))+'.webp'; s.alt='';
@@ -146,7 +169,7 @@ addEventListener('pointerdown',function(e){
   }
   var h=document.createElement('div'); h.className='hoho';
   var COMMENTS=['メリークリスマスやで！🍊','みかん食べてってや〜','ええ夜にしよや🎄','プレゼント、届けに来たんよ','ほーじゃろ、かわええじゃろ？','愛媛のみかんは日本一やけん🍊','サンタさんより、みきゃんやで','ぬくうして寝てや〜'];
-  h.textContent=COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
+  h.textContent=(taps===100)?'100回ありがとう！プレゼントやで🎁':COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
   h.style.left=e.clientX+'px'; h.style.top=(e.clientY-60)+'px';
   document.body.appendChild(h);
   setTimeout(function(){ h.remove(); },1700);
