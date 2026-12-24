@@ -164,8 +164,10 @@ addEventListener('pointerdown',function(e){
   else if(taps===200){ c.textContent='200回達成！🎄'; swap('final.webp','ハンギョドンサンタとみきゃんサンタ'); }
   else if(taps<250){ c.textContent='あと '+(250-taps)+' 回タップで…？'; }
   else if(taps===250){ c.textContent='250回達成！🎀'; swap('trio.webp','トナカイキティとトナカイマイメロとサンタみきゃん'); }
-  else if(taps<300){ c.textContent='あと '+(300-taps)+' 回で最初に戻るよ'; }
-  else if(taps>=300){ taps=0; try{localStorage.setItem('mikyan-taps','0');}catch(e){}
+  else if(taps<300){ c.textContent='あと '+(300-taps)+' 回タップで…？'; }
+  else if(taps===300){ c.textContent='300回達成！☃️'; swap('oraf.webp','おらふくんとみきゃん'); }
+  else if(taps<350){ c.textContent='あと '+(350-taps)+' 回で最初に戻るよ'; }
+  else if(taps>=350){ taps=0; try{localStorage.setItem('mikyan-taps','0');}catch(e){}
     c.textContent='リセット！最初からやで🍊'; swap('mikyan.webp','サンタみきゃん'); }
   for(var i=0;i<7;i++){
     var s=document.createElement('img'); s.className='burst stamp';
@@ -180,7 +182,7 @@ addEventListener('pointerdown',function(e){
   }
   var h=document.createElement('div'); h.className='hoho';
   var COMMENTS=['メリークリスマスやで！🍊','みかん食べてってや〜','ええ夜にしよや🎄','プレゼント、届けに来たんよ','ほーじゃろ、かわええじゃろ？','愛媛のみかんは日本一やけん🍊','サンタさんより、みきゃんやで','ぬくうして寝てや〜'];
-  h.textContent=(taps===250)?'250回や！キティちゃんとマイメロちゃんも来たで🎀':(taps===200)?'200回や！ハンギョドンも来てくれたで🎄':(taps===0)?'また最初から、よろしくやで🍊':(taps===150)?'150回や！アフロみきゃん、登場やで🪩':(taps===100)?'100回ありがとう！プレゼントやで🎁':(taps===50)?'50回や！トナカイさんと空の旅やで🦌':COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
+  h.textContent=(taps===300)?'300回や！おらふくんとコラボやで☃️':(taps===250)?'250回や！キティちゃんとマイメロちゃんも来たで🎀':(taps===200)?'200回や！ハンギョドンも来てくれたで🎄':(taps===0)?'また最初から、よろしくやで🍊':(taps===150)?'150回や！アフロみきゃん、登場やで🪩':(taps===100)?'100回ありがとう！プレゼントやで🎁':(taps===50)?'50回や！トナカイさんと空の旅やで🦌':COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
   h.style.left=e.clientX+'px'; h.style.top=(e.clientY-60)+'px';
   document.body.appendChild(h);
   setTimeout(function(){ h.remove(); },1700);
@@ -188,8 +190,9 @@ addEventListener('pointerdown',function(e){
 
 (function(){
   var img=document.querySelector('.santa'), c=document.getElementById('count');
-  if(taps>=300){ taps=0; try{localStorage.setItem('mikyan-taps','0');}catch(e){} }
-  else if(taps>=250){ img.src='trio.webp'; img.alt='トナカイキティとトナカイマイメロとサンタみきゃん'; c.textContent='あと '+(300-taps)+' 回で最初に戻るよ'; }
+  if(taps>=350){ taps=0; try{localStorage.setItem('mikyan-taps','0');}catch(e){} }
+  else if(taps>=300){ img.src='oraf.webp'; img.alt='おらふくんとみきゃん'; c.textContent='あと '+(350-taps)+' 回で最初に戻るよ'; }
+  else if(taps>=250){ img.src='trio.webp'; img.alt='トナカイキティとトナカイマイメロとサンタみきゃん'; c.textContent='あと '+(300-taps)+' 回タップで…？'; }
   else if(taps>=200){ img.src='final.webp'; img.alt='ハンギョドンサンタとみきゃんサンタ'; c.textContent='あと '+(250-taps)+' 回タップで…？'; }
   else if(taps>=150){ img.src='afro.webp'; img.alt='アフロヘアのみきゃん'; c.textContent='あと '+(200-taps)+' 回タップで…？'; }
   else if(taps>=100){ img.src='present.webp'; c.textContent='あと '+(150-taps)+' 回タップで…？'; }
