@@ -33,7 +33,7 @@
     text-shadow:0 1px 10px rgba(0,0,0,.9); animation:pulse 2.2s ease-in-out infinite; }
   @keyframes pulse { 0%,100%{opacity:.55} 50%{opacity:1} }
   .burst { position:fixed; z-index:8; pointer-events:none; font-size:30px; }
-  .stamp { width:96px; height:96px; border-radius:50%; object-fit:cover; border:4px solid #fff; box-shadow:0 6px 22px rgba(0,0,0,.45); margin:-48px 0 0 -48px;
+  .stamp { width:118px; height:118px; border-radius:22px; object-fit:cover; border:4px solid #fff; box-shadow:0 6px 22px rgba(0,0,0,.45); margin:-59px 0 0 -59px;
     animation:fly 1.5s ease-out forwards; }
   @keyframes fly { 0%{opacity:1; transform:translate(0,0) scale(.6) rotate(0deg)}
     100%{opacity:0; transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(var(--rot))} }
@@ -145,7 +145,8 @@ addEventListener('pointerdown',function(e){
     (function(el){ setTimeout(function(){ el.remove(); },1600); })(s);
   }
   var h=document.createElement('div'); h.className='hoho';
-  h.textContent='みきゃん！🍊';
+  var COMMENTS=['メリークリスマスやで！🍊','みかん食べてってや〜','ええ夜にしよや🎄','プレゼント、届けに来たんよ','ほーじゃろ、かわええじゃろ？','愛媛のみかんは日本一やけん🍊','サンタさんより、みきゃんやで','ぬくうして寝てや〜'];
+  h.textContent=COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
   h.style.left=e.clientX+'px'; h.style.top=(e.clientY-60)+'px';
   document.body.appendChild(h);
   setTimeout(function(){ h.remove(); },1700);
