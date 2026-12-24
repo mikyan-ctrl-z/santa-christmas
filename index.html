@@ -158,6 +158,8 @@ addEventListener('pointerdown',function(e){
   else if(taps===50){ c.textContent='50回達成！🦌'; swap('reindeer.webp','トナカイに乗るみきゃん'); }
   else if(taps<100){ c.textContent='あと '+(100-taps)+' 回タップで…？'; }
   else if(taps===100){ c.textContent='100回達成！🎁'; swap('present.webp','大きなプレゼントに乗るみきゃん'); }
+  else if(taps<150){ c.textContent='あと '+(150-taps)+' 回タップで…？'; }
+  else if(taps===150){ c.textContent='150回達成！🪩'; swap('afro.webp','アフロヘアのみきゃん'); }
   for(var i=0;i<7;i++){
     var s=document.createElement('img'); s.className='burst stamp';
     s.src='stamp'+(1+Math.floor(Math.random()*9))+'.webp'; s.alt='';
@@ -171,7 +173,7 @@ addEventListener('pointerdown',function(e){
   }
   var h=document.createElement('div'); h.className='hoho';
   var COMMENTS=['メリークリスマスやで！🍊','みかん食べてってや〜','ええ夜にしよや🎄','プレゼント、届けに来たんよ','ほーじゃろ、かわええじゃろ？','愛媛のみかんは日本一やけん🍊','サンタさんより、みきゃんやで','ぬくうして寝てや〜'];
-  h.textContent=(taps===100)?'100回ありがとう！プレゼントやで🎁':(taps===50)?'50回や！トナカイさんと空の旅やで🦌':COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
+  h.textContent=(taps===150)?'150回や！アフロみきゃん、登場やで🪩':(taps===100)?'100回ありがとう！プレゼントやで🎁':(taps===50)?'50回や！トナカイさんと空の旅やで🦌':COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
   h.style.left=e.clientX+'px'; h.style.top=(e.clientY-60)+'px';
   document.body.appendChild(h);
   setTimeout(function(){ h.remove(); },1700);
