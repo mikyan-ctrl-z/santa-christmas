@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Merry Christmas!</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; overflow:hidden; background:#081630; font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif; }
+  .santa-wrap { position:fixed; inset:-3%; transition:transform .6s ease-out; will-change:transform; }
+  .santa { width:100%; height:100%; object-fit:cover; object-position:center 18%; animation:breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.035)} }
+  .vignette { position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(2,8,28,.55) 100%); }
+  canvas#snow { position:fixed; inset:0; pointer-events:none; }
+  .garland { position:fixed; top:0; left:0; right:0; height:64px; pointer-events:none; z-index:5; }
+  .bulb { position:absolute; width:13px; height:13px; border-radius:50%;
+    animation:twinkle 1.6s ease-in-out infinite alternate; }
+  @keyframes twinkle { from{opacity:.25; filter:brightness(.7)} to{opacity:1; filter:brightness(1.6)} }
+  .message { position:fixed; left:0; right:0; bottom:7dvh; text-align:center; color:#fff; z-index:6;
+    pointer-events:none; padding:0 16px; }
+  .message h1 { font-size:clamp(2.4rem,10vw,6rem); letter-spacing:.03em; line-height:1.1;
+    background:linear-gradient(180deg,#fff8e1,#ffd54f 55%,#ff8f00);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 3px 14px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(255,180,0,.45));
+    animation:rise 1.6s cubic-bezier(.2,.9,.3,1.2) both .4s; }
+  .message p { font-size:clamp(1.05rem,4.5vw,1.7rem); margin-top:.45em; font-weight:700;
+    text-shadow:0 2px 14px rgba(0,0,0,.85),0 0 30px rgba(255,80,80,.6);
+    animation:rise 1.6s cubic-bezier(.2,.9,.3,1.2) both .9s; }
+  @keyframes rise { from{opacity:0; transform:translateY(46px) scale(.92)} to{opacity:1; transform:none} }
+  .hint { position:fixed; left:0; right:0; bottom:2.2dvh; text-align:center; z-index:6;
+    color:rgba(255,255,255,.92); font-size:.95rem; pointer-events:none;
+    text-shadow:0 1px 10px rgba(0,0,0,.9); animation:pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:.55} 50%{opacity:1} }
+  .burst { position:fixed; z-index:8; pointer-events:none; font-size:30px;
+    animation:fly 1.5s ease-out forwards; }
+  @keyframes fly { 0%{opacity:1; transform:translate(0,0) scale(.6) rotate(0deg)}
+    100%{opacity:0; transform:translate(var(--dx),var(--dy)) scale(1.5) rotate(var(--rot))} }
+  .hoho { position:fixed; z-index:9; pointer-events:none; color:#fff; font-weight:900;
+    font-size:clamp(1.6rem,7vw,3rem); text-shadow:0 2px 16px rgba(0,0,0,.85),0 0 34px rgba(255,60,60,.8);
+    animation:hoho 1.6s ease-out forwards; }
+  @keyframes hoho { 0%{opacity:0; transform:translate(-50%,10px) scale(.7)}
+    25%{opacity:1; transform:translate(-50%,0) scale(1.12)}
+    100%{opacity:0; transform:translate(-50%,-90px) scale(1)} }
+</style>
+</head>
+<body>
+  <div class="santa-wrap" id="wrap"><img class="santa" src="santa.webp" alt="サンタクロース"></div>
+  <div class="vignette"></div>
+  <canvas id="snow"></canvas>
+  <div class="garland" id="garland"></div>
+  <div class="message">
+    <h1>Merry Christmas!</h1>
+    <p>メリークリスマス！素敵な夜を🎄</p>
+  </div>
+  <div class="hint">画面をタップすると、サンタがプレゼントをまくよ 🎁</div>
+
+<script>
+// --- ガーランド電飾 ---
+(function(){
+  var colors=['#ff5252','#ffd740','#69f0ae','#40c4ff','#e040fb','#ffab40'];
+  var g=document.getElementById('garland');
+  var n=Math.max(14, Math.floor(innerWidth/46));
+  for(var i=0;i<n;i++){
+    var b=document.createElement('div'); b.className='bulb';
+    var x=(i+0.5)/n*100;
+    var sag=Math.sin((i/(n-1))*Math.PI*3)*14+18; // 波打つ垂れ下がり
+    var c=colors[i%colors.length];
+    b.style.left='calc('+x+'% - 6px)'; b.style.top=sag+'px';
+    b.style.background=c; b.style.boxShadow='0 0 16px 5px '+c;
+    b.style.animationDelay=(i*0.13)+'s';
+    g.appendChild(b);
+  }
+})();
+
+// --- 雪 ---
+var cv=document.getElementById('snow'), ctx=cv.getContext('2d'), flakes=[];
+function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+resize(); addEventListener('resize',resize);
+for(var i=0;i<170;i++) flakes.push({
+  x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+  r:Math.random()*3.2+0.8, s:Math.random()*1.1+0.35,
+  ph:Math.random()*Math.PI*2, sw:Math.random()*0.9+0.3
+});
+(function snow(t){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle='rgba(255,255,255,.92)';
+  for(var i=0;i<flakes.length;i++){ var f=flakes[i];
+    f.y+=f.s; f.x+=Math.sin(t/900+f.ph)*f.sw*0.6;
+    if(f.y>cv.height+6){ f.y=-6; f.x=Math.random()*cv.width; }
+    if(f.x>cv.width+6) f.x=-6; if(f.x<-6) f.x=cv.width+6;
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(snow);
+})(0);
+
+// --- パララックス（マウス／傾き） ---
+var wrap=document.getElementById('wrap');
+addEventListener('pointermove',function(e){
+  var dx=(e.clientX/innerWidth-0.5)*-16, dy=(e.clientY/innerHeight-0.5)*-12;
+  wrap.style.transform='translate('+dx+'px,'+dy+'px)';
+});
+
+// --- ジングルベルのメロディ（タップで再生） ---
+var audioCtx=null, playing=false;
+var MELODY=[ // [周波数, 拍] ジングルベル冒頭
+  [659,1],[659,1],[659,2],[659,1],[659,1],[659,2],
+  [659,1],[784,1],[523,1.5],[587,0.5],[659,4],
+  [698,1],[698,1],[698,1.5],[698,0.5],[698,1],[659,1],[659,0.5],[659,0.5],
+  [659,1],[587,1],[587,1],[659,1],[587,2],[784,2]
+];
+function jingle(){
+  if(playing) return; playing=true;
+  if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  var t=audioCtx.currentTime+0.05, beat=0.21;
+  MELODY.forEach(function(note){
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type='triangle'; o.frequency.value=note[0];
+    var dur=note[1]*beat;
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(0.22,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur*0.95);
+    o.connect(g).connect(audioCtx.destination);
+    o.start(t); o.stop(t+dur);
+    t+=dur;
+  });
+  setTimeout(function(){ playing=false; }, (t-audioCtx.currentTime)*1000+200);
+}
+
+// --- タップでプレゼント＆キラキラ ---
+var ICONS=['🎁','⭐','✨','🎄','🔔','❄️','🦌','🍬'];
+addEventListener('pointerdown',function(e){
+  jingle();
+  for(var i=0;i<16;i++){
+    var s=document.createElement('div'); s.className='burst';
+    s.textContent=ICONS[Math.floor(Math.random()*ICONS.length)];
+    s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+    var ang=Math.random()*Math.PI*2, dist=90+Math.random()*190;
+    s.style.setProperty('--dx', Math.cos(ang)*dist+'px');
+    s.style.setProperty('--dy', (Math.sin(ang)*dist-130)+'px');
+    s.style.setProperty('--rot', (Math.random()*260-130)+'deg');
+    document.body.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); },1600); })(s);
+  }
+  var h=document.createElement('div'); h.className='hoho';
+  h.textContent='Ho Ho Ho! 🎅';
+  h.style.left=e.clientX+'px'; h.style.top=(e.clientY-60)+'px';
+  document.body.appendChild(h);
+  setTimeout(function(){ h.remove(); },1700);
+});
+</script>
+</body>
+</html>
