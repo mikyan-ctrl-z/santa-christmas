@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Merry Christmas!</title>
+<title>Happy New Year!</title>
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { height:100%; overflow:hidden; background:#081630; font-family:"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif; }
@@ -46,13 +46,13 @@
 </style>
 </head>
 <body>
-  <div class="santa-wrap" id="wrap"><img class="santa" src="mikyan.webp" alt="サンタみきゃん"></div>
+  <div class="santa-wrap" id="wrap"><img class="santa" src="newyear.webp" alt="お正月みきゃん"></div>
   <div class="vignette"></div>
   <canvas id="snow"></canvas>
   <div class="garland" id="garland"></div>
   <div class="message">
-    <h1>Merry Christmas!</h1>
-    <p>メリークリスマス！素敵な夜を🎄</p>
+    <h1>Happy New Year!</h1>
+    <p>あけましておめでとう！今年もよろしくやで🎍</p>
   </div>
   <div class="hint">画面をタップすると、みきゃんスタンプが飛び出すよ 🍊<br><span id="count"></span></div>
 
@@ -170,7 +170,7 @@ addEventListener('pointerdown',function(e){
   else if(taps===350){ c.textContent='350回達成！🐼'; swap('panda.webp','たれぱんだサンタとトナカイヒカキン'); }
   else if(taps<400){ c.textContent='あと '+(400-taps)+' 回で最初に戻るよ'; }
   else if(taps>=400){ taps=0; try{localStorage.setItem('mikyan-taps','0');}catch(e){}
-    c.textContent='リセット！最初からやで🍊'; swap('mikyan.webp','サンタみきゃん'); }
+    c.textContent='リセット！最初からやで🍊'; swap('newyear.webp','お正月みきゃん'); }
   for(var i=0;i<7;i++){
     var s=document.createElement('img'); s.className='burst stamp';
     s.src='stamp'+(1+Math.floor(Math.random()*9))+'.webp'; s.alt='';
@@ -183,7 +183,7 @@ addEventListener('pointerdown',function(e){
     (function(el){ setTimeout(function(){ el.remove(); },1600); })(s);
   }
   var h=document.createElement('div'); h.className='hoho';
-  var COMMENTS=['メリークリスマスやで！🍊','みかん食べてってや〜','ええ夜にしよや🎄','プレゼント、届けに来たんよ','ほーじゃろ、かわええじゃろ？','愛媛のみかんは日本一やけん🍊','サンタさんより、みきゃんやで','ぬくうして寝てや〜'];
+  var COMMENTS=['あけましておめでとうやで！🎍','今年もみかん食べてってや〜🍊','ええ一年にしよや🎌','鏡餅、飾ったんよ','ほーじゃろ、晴れ着かわええじゃろ？','愛媛のみかんは日本一やけん🍊','お年玉、楽しみやね🧧','初詣、行ったん？⛩️'];
   h.textContent=(taps===350)?'350回や！たれぱんだとヒカキンやで🐼':(taps===300)?'300回や！おらふくんとコラボやで☃️':(taps===250)?'250回や！キティちゃんとマイメロちゃんも来たで🎀':(taps===200)?'200回や！ハンギョドンも来てくれたで🎄':(taps===0)?'また最初から、よろしくやで🍊':(taps===150)?'150回や！アフロみきゃん、登場やで🪩':(taps===100)?'100回ありがとう！プレゼントやで🎁':(taps===50)?'50回や！トナカイさんと空の旅やで🦌':COMMENTS[Math.floor(Math.random()*COMMENTS.length)];
   h.style.left=e.clientX+'px'; h.style.top=(e.clientY-60)+'px';
   document.body.appendChild(h);
